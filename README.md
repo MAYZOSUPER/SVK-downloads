@@ -1,8 +1,8 @@
 <p align="center"><img src="icon.png" alt="SVK" width="82"></p>
 <h1 align="center">SVK · Видеоконвертер для Windows</h1>
-<p align="center">Windows 10 и 11 x64　·　Русский интерфейс　·　1.0.0-rc.2</p>
+<p align="center">Windows 10 и 11 x64　·　Русский интерфейс　·　1.0.0-rc.3</p>
 
-[**Скачать установщик EXE**](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.2/SVK-Setup-1.0.0-rc.2-x64.exe)　·　[Версия без установки ZIP](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.2/SVK-E-1.0.0-rc.2-win-x64.zip)　·　[SHA-256](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)
+[**Скачать установщик EXE**](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.3/SVK-Setup-1.0.0-rc.3-x64.exe)　·　[Версия без установки ZIP](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.3/SVK-E-1.0.0-rc.3-win-x64.zip)　·　[SHA-256](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.3/SHA256SUMS.txt)
 
 **Сборка для тестирования.** Это кандидат на выпуск 1.0. Для конвертации нужны FFmpeg и FFprobe. Инструкция ниже.
 
@@ -11,11 +11,17 @@
 ## Первый запуск
 
 1. Установите FFmpeg с FFprobe. Если оба уже доступны в PATH, переходите к следующему шагу. Вариант установки через терминал Windows — `winget install -e --id Gyan.FFmpeg`. Можно [скачать FFmpeg самостоятельно](https://ffmpeg.org/download.html#build-windows) и добавить папку с обоими файлами в PATH.
-2. Запустите [установщик SVK](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.2/SVK-Setup-1.0.0-rc.2-x64.exe) или полностью распакуйте ZIP в доступную для записи папку и откройте **Svk.Desktop.exe**. Среда .NET входит в комплект. Установщик работает для текущего пользователя. Если Windows предупреждает о неизвестном издателе, сверьте контрольную сумму файла с [SHA256SUMS.txt](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.2/SHA256SUMS.txt).
+2. Запустите [установщик SVK](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.3/SVK-Setup-1.0.0-rc.3-x64.exe) или полностью распакуйте ZIP в доступную для записи папку и откройте **Svk.Desktop.exe**. Среда .NET входит в комплект. Установщик работает для текущего пользователя. Если Windows предупреждает о неизвестном издателе, сверьте контрольную сумму файла с [SHA256SUMS.txt](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.3/SHA256SUMS.txt).
 3. Перетащите папку с роликами в окно. Выберите профиль и отдельную папку для результата. SVK оставит исходники на месте, пропустит посторонние файлы и сохранит структуру вложенных папок.
 4. Нажмите **Настроить → Пробный фрагмент**, чтобы оценить качество. Для запуска всей очереди нажмите **Начать**.
 
 Для аппаратного кодирования нужна совместимая NVIDIA с NVENC. На других компьютерах выберите обработку на CPU. Доступность температур зависит от оборудования и драйверов. Если показания CPU недоступны, SVK предложит работу по одному файлу с неполным контролем или паузу.
+
+## Что изменилось в 1.0.0-rc.3
+
+**Отсеяно** рядом с «Ошибки» показывает, какие файлы и папки SVK пропустил и почему. Можно искать по пути и причине, копировать путь и очистить список отдельно от очереди. Список хранится на этом компьютере. Для папок, добавленных в предыдущей версии, повторите импорт. Уже добавленные видео останутся в очереди без дублей.
+
+**Полный диапазон BT.709** теперь поддерживается для 8-битных видео 4:2:0 с меткой `pc`. Если раньше SVK просил проверить цвет у такого MOV, выберите «Повторить» в меню карточки. Для HDR и Dolby Vision по-прежнему требуется отдельное решение.
 
 ## Как обновить SVK
 
