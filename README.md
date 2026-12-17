@@ -1,23 +1,31 @@
 <p align="center"><img src="icon.png" alt="SVK" width="82"></p>
 <h1 align="center">SVK · Видеоконвертер для Windows</h1>
-<p align="center">Windows 10 и 11 x64　·　Русский интерфейс　·　1.0.0-rc.4</p>
+<p align="center">Windows 10 и 11 x64　·　Русский интерфейс　·　1.0.0-rc.5</p>
 
-[**Скачать установщик EXE**](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.4/SVK-Setup-1.0.0-rc.4-x64.exe)　·　[Версия без установки ZIP](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.4/SVK-E-1.0.0-rc.4-win-x64.zip)　·　[SHA-256](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.4/SHA256SUMS.txt)
+[**Скачать установщик EXE**](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.5/SVK-Setup-1.0.0-rc.5-x64.exe)　·　[Версия без установки ZIP](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.5/SVK-E-1.0.0-rc.5-win-x64.zip)　·　[SHA-256](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.5/SHA256SUMS.txt)
 
-**Сборка для тестирования.** Это кандидат на выпуск 1.0. Для конвертации нужны FFmpeg и FFprobe. Инструкция ниже.
+**Сборка для тестирования.** Это кандидат на выпуск 1.0. Установщик может добавить FFmpeg и FFprobe. Настраивать PATH вручную не требуется.
 
 ![Очередь в SVK с шестью демонстрационными видео](SVK.png)
 
 ## Первый запуск
 
-1. Установите FFmpeg с FFprobe. Если оба уже доступны в PATH, переходите к следующему шагу. Вариант установки через терминал Windows — `winget install -e --id Gyan.FFmpeg`. Можно [скачать FFmpeg самостоятельно](https://ffmpeg.org/download.html#build-windows) и добавить папку с обоими файлами в PATH.
-2. Запустите [установщик SVK](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.4/SVK-Setup-1.0.0-rc.4-x64.exe) или полностью распакуйте ZIP в доступную для записи папку и откройте **Svk.Desktop.exe**. Среда .NET входит в комплект. Установщик работает для текущего пользователя. Если Windows предупреждает о неизвестном издателе, сверьте контрольную сумму файла с [SHA256SUMS.txt](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.4/SHA256SUMS.txt).
+1. Запустите [установщик SVK](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.5/SVK-Setup-1.0.0-rc.5-x64.exe). На шаге **Компоненты SVK** мастер проверит FFmpeg и FFprobe. Если подходящей сборки нет, оставьте галочку **Скачать и установить FFmpeg и FFprobe**. Мастер загрузит [FFmpeg 9.1 Essentials от Gyan](https://github.com/GyanD/codexffmpeg/releases/tag/9.1) с GitHub (119 МБ), проверит SHA-256 и установит компоненты в папку SVK.
+2. Если выбрали ZIP, распакуйте всю папку и откройте **Svk.Desktop.exe**. После тихого обновления, в ZIP или при пропуске установки SVK при необходимости предложит добавить компоненты во время первого импорта. Выберите **Скачать и установить** или **Выбрать папку**. Без интернета можно указать папку проверенной сборки с ffmpeg.exe и ffprobe.exe или родительскую папку, где находится bin. Импорт продолжится без перезапуска.
 3. Перетащите папку с роликами в окно. Выберите профиль и отдельную папку для результата. SVK оставит исходники на месте, пропустит посторонние файлы и сохранит структуру вложенных папок.
 4. Нажмите **Настроить → Пробный фрагмент**, чтобы оценить качество. Для запуска всей очереди нажмите **Начать**.
 
 Для аппаратного кодирования нужна совместимая NVIDIA с NVENC. На других компьютерах выберите обработку на CPU. Доступность температур зависит от оборудования и драйверов. Если показания CPU недоступны, SVK предложит работу по одному файлу с неполным контролем или паузу.
 
-## Что изменилось в 1.0.0-rc.4
+## Что изменилось в 1.0.0-rc.5
+
+Установщик оформлен в стиле «Бирюза». Мастер определяет, нужны ли дополнительные компоненты. Если FFmpeg и FFprobe уже готовы к работе, скачивать их снова не нужно. SVK не меняет системные настройки и обрабатывает видео на вашем компьютере.
+
+<p align="center"><img src="setup.png" width="650" alt="Установка компонентов SVK на компьютере без FFmpeg"></p>
+
+В комплекте уже есть .NET. Установка выполняется для текущего пользователя. Если Windows предупреждает о неизвестном издателе, сверьте контрольную сумму установщика с [SHA256SUMS.txt](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.5/SHA256SUMS.txt).
+
+## Меню в трее
 
 Щёлкните правой кнопкой мыши по значку SVK рядом с часами. Вверху меню видны прогресс и счётчики очереди. Текст стал крупнее, а при наведении фон остаётся тёмным. Галочки показывают выбранный уровень тихого режима и срок его действия.
 
