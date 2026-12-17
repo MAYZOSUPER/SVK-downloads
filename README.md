@@ -1,8 +1,8 @@
 <p align="center"><img src="icon.png" alt="SVK" width="82"></p>
 <h1 align="center">SVK · Видеоконвертер для Windows</h1>
-<p align="center">Windows 10 и 11 x64　·　Русский интерфейс　·　1.0.0-rc.7</p>
+<p align="center">Windows 10 и 11 x64　·　Русский интерфейс　·　1.0.0-rc.8</p>
 
-[**Скачать установщик EXE**](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.7/SVK-Setup-1.0.0-rc.7-x64.exe)　·　[Версия без установки ZIP](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.7/SVK-E-1.0.0-rc.7-win-x64.zip)　·　[SHA-256](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.7/SHA256SUMS.txt)
+[**Скачать установщик EXE**](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.8/SVK-Setup-1.0.0-rc.8-x64.exe)　·　[Версия без установки ZIP](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.8/SVK-E-1.0.0-rc.8-win-x64.zip)　·　[SHA-256](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.8/SHA256SUMS.txt)
 
 **Сборка для тестирования.** Это кандидат на выпуск 1.0. Установщик может добавить FFmpeg и FFprobe. Настраивать PATH вручную не требуется.
 
@@ -10,14 +10,23 @@
 
 ## Первый запуск
 
-1. Запустите [установщик SVK](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.7/SVK-Setup-1.0.0-rc.7-x64.exe). На шаге **Компоненты SVK** мастер проверит FFmpeg и FFprobe. Если подходящей сборки нет, оставьте галочку **Скачать и установить FFmpeg и FFprobe**. Мастер загрузит [FFmpeg 9.1 Essentials от Gyan](https://github.com/GyanD/codexffmpeg/releases/tag/9.1) с GitHub (119 МБ), проверит SHA-256 и установит компоненты в папку SVK.
+1. Запустите [установщик SVK](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.8/SVK-Setup-1.0.0-rc.8-x64.exe). На шаге **Компоненты SVK** мастер проверит FFmpeg и FFprobe. Если подходящей сборки нет, оставьте галочку **Скачать и установить FFmpeg и FFprobe**. Мастер загрузит [FFmpeg 9.1 Essentials от Gyan](https://github.com/GyanD/codexffmpeg/releases/tag/9.1) с GitHub (119 МБ), проверит SHA-256 и установит компоненты в папку SVK.
 2. Если выбрали ZIP, распакуйте всю папку и откройте **Svk.Desktop.exe**. После тихого обновления, в ZIP или при пропуске установки SVK при необходимости предложит добавить компоненты во время первого импорта. Выберите **Скачать и установить** или **Выбрать папку**. Без интернета можно указать папку проверенной сборки с ffmpeg.exe и ffprobe.exe или родительскую папку, где находится bin. Импорт продолжится без перезапуска.
 3. Перетащите папку с роликами в окно. Выберите профиль и отдельную папку для результата. SVK оставит исходники на месте, пропустит посторонние файлы и сохранит структуру вложенных папок.
 4. Нажмите **Настроить → Пробный фрагмент**, чтобы оценить качество. Для запуска всей очереди нажмите **Начать**.
 
 Для аппаратного кодирования нужна совместимая NVIDIA с NVENC. На других компьютерах выберите обработку на CPU. Доступность температур зависит от оборудования и драйверов. Для температуры GPU поддерживается одна видеокарта NVIDIA с доступным NVML.
 
-## Что изменилось в 1.0.0-rc.7
+## Что изменилось в 1.0.0-rc.8
+
+- При отказе NVENC в окне подбора скорости и в очереди видна причина. Если FFmpeg сообщает минимальную версию драйвера NVIDIA, SVK показывает её и даёт ссылку на официальный сайт.
+- При несовместимом драйвере очередь сразу встаёт на паузу. При временной нехватке свободных сеансов SVK снижает нагрузку и повторяет попытку.
+- Через **Что делать?** внизу очереди или **Выбрать CPU** в окне замера можно перейти на программное кодирование. Очередь и профили сохраняются. Запуск остаётся за вами.
+- В конце установки службы мониторинга CPU логотип сохраняет пропорции при масштабировании Windows.
+
+**Если NVENC не запускается.** Для FFmpeg 9.1 Essentials из установщика SVK нужен [драйвер NVIDIA 610.00 или новее](https://github.com/FFmpeg/nv-codec-headers/blob/master/README). Выберите совместимую версию на [сайте NVIDIA](https://www.nvidia.com/ru-ru/drivers/) и повторите замер. Можно сразу выбрать **CPU** и нажать **Начать** или **Продолжить**. Режим **CPU + NVENC** также использует видеокарту. Для CPU отключите двойной проход NVENC, если он включён.
+
+## Мониторинг температуры процессора
 
 **SVK теперь сам получает температуру процессора.** Для этого служба SVK использует [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/v0.9.6) и подписанный драйвер [PawnIO](https://pawnio.eu/). Запускать HWiNFO64 и каждые 12 часов включать передачу данных больше не нужно.
 
@@ -40,7 +49,7 @@
 
 ## Проверка установщика
 
-В комплекте уже есть .NET. Сам конвертер устанавливается для текущего пользователя. Если Windows предупреждает о неизвестном издателе, сверьте контрольную сумму установщика с [SHA256SUMS.txt](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.7/SHA256SUMS.txt).
+В комплекте уже есть .NET. Сам конвертер устанавливается для текущего пользователя. Если Windows предупреждает о неизвестном издателе, сверьте контрольную сумму установщика с [SHA256SUMS.txt](https://github.com/MAYZOSUPER/SVK-downloads/releases/download/v1.0.0-rc.8/SHA256SUMS.txt).
 
 ## Меню в трее
 
